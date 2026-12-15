@@ -33,7 +33,7 @@ Deck Advisor runs on **Windows 10 and 11 (64-bit)**.
 
 **First start.** The app downloads card data from Scryfall and combo data from Commander Spellbook. This takes a few minutes, and the progress shows at the top right. After that it checks for new data every 12 hours, which is how new sets and ban list changes arrive without a new download of the app.
 
-**Updating.** Quit Deck Advisor, download the new exe from [Releases](../../releases), and run it. Your decks and collection are kept separately from the exe, in `%LOCALAPPDATA%\DeckAdvisor`, so they carry over. To back them up, copy `%LOCALAPPDATA%\DeckAdvisor\data\deck-advisor.db` while the app is closed.
+**Updating.** From 0.4.5 on, Deck Advisor checks this page for a newer version when it starts and every 12 hours. When there is one, a notice at the top of the app offers **Update now**: it downloads the new version, checks it against its SHA-256 checksum, installs it and restarts. **Later** hides the notice until the next version. To update by hand (or from an older version), quit Deck Advisor, download the new exe from [Releases](../../releases), and run it. Your decks and collection are kept separately from the exe, in `%LOCALAPPDATA%\DeckAdvisor`, so they carry over. To back them up, copy `%LOCALAPPDATA%\DeckAdvisor\data\deck-advisor.db` while the app is closed.
 
 **Reporting a problem.** Open an [issue](../../issues) saying what you did and what happened. It helps to attach the log file, `%LOCALAPPDATA%\DeckAdvisor\logs\deck-advisor.log`: it records errors and data updates, and nothing about your decks or collection beyond card counts.
 
