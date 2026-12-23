@@ -1,10 +1,10 @@
 # Deck Advisor
 
-> **This is a release-only repository.** Deck Advisor is closed-source software. This repository exists only to publish the compiled Windows app and to collect feedback. The source code is proprietary and is not published here or anywhere else.
+> **This is a release-only repository.** Deck Advisor is closed-source software. This repository exists only to publish the compiled app (Windows and Linux) and to collect feedback. The source code is proprietary and is not published here or anywhere else.
 >
 > **Issues and discussions are welcome.** Report bugs, ask questions and suggest features in [Issues](../../issues) (and [Discussions](../../discussions), if enabled). Pull requests can't be accepted, because there's no source code here to change.
 
-Deck Advisor is a free Magic: The Gathering deckbuilding assistant for Windows. It runs on your own computer and opens in your web browser. No account is needed, and no AI service is involved: the analysis and suggestions are worked out locally.
+Deck Advisor is a free Magic: The Gathering deckbuilding assistant for Windows and Linux. It runs on your own computer and opens in your web browser. No account is needed, and no AI service is involved: the analysis and suggestions are worked out locally.
 
 - Builds Commander, Brawl, Standard, Pioneer, Modern, Legacy, Vintage, Pauper, Historic and Timeless decks, and checks legality, deck size, copy limits, color identity and banned cards.
 - Charts the mana curve, colors and the jobs your cards do, and names what the deck is about.
@@ -17,7 +17,9 @@ Deck Advisor is a free Magic: The Gathering deckbuilding assistant for Windows. 
 
 ## Download and install
 
-Deck Advisor runs on **Windows 10 and 11 (64-bit)**.
+Deck Advisor runs on **Windows 10 and 11 (64-bit)** and on **64-bit (x86-64) Linux** (see [Linux](#linux) below).
+
+### Windows
 
 1. Open the [**Releases**](../../releases) page and find the latest release (marked **Latest**).
 2. Under **Assets**, download `DeckAdvisor-<version>.exe`.
@@ -31,11 +33,25 @@ Deck Advisor runs on **Windows 10 and 11 (64-bit)**.
 
 **"Windows protected your PC."** The exe isn't code-signed, so Windows SmartScreen may show this the first time. Click **More info**, then **Run anyway**.
 
+### Linux
+
+Fedora, Bazzite, Ubuntu and most current distributions work.
+
+1. From the latest release on the [**Releases**](../../releases) page, download `DeckAdvisor-<version>-linux`.
+2. Optional: check it. Run `sha256sum DeckAdvisor-<version>-linux`; the hash should match the one in `DeckAdvisor-<version>-linux.sha256` (that file shows it in capitals).
+3. Keep it in your home folder, for example `~/Applications`. On Bazzite and other image-based systems the system folders are read-only, and the app needs to be able to replace itself when it updates.
+4. Make it runnable, once: `chmod +x DeckAdvisor-<version>-linux`, or tick **Allow executing file as program** (or **Is executable**) in the file's Properties.
+5. Run it from a terminal: `./DeckAdvisor-<version>-linux`. Deck Advisor opens in your browser at `http://localhost:4310`. To stop, click **Quit** at the top right of the app, or press Ctrl+C in the terminal.
+
+Your decks, collection and card data are kept in `~/.local/share/DeckAdvisor`. After an in-app update, the new version keeps running in the background instead of in the terminal, so use **Quit** in the app to stop it.
+
+### On either system
+
 **First start.** The app downloads card data from Scryfall and combo data from Commander Spellbook. This takes a few minutes, and the progress shows at the top right. After that it checks for new data every 12 hours, which is how new sets and ban list changes arrive without a new download of the app.
 
-**Updating.** From 0.4.5 on, Deck Advisor checks this page for a newer version when it starts and every 12 hours. When there is one, a notice at the top of the app offers **Update now**: it downloads the new version, checks it against its SHA-256 checksum, installs it and restarts. **Later** hides the notice until the next version. To update by hand (or from an older version), quit Deck Advisor, download the new exe from [Releases](../../releases), and run it. Your decks and collection are kept separately from the exe, in `%LOCALAPPDATA%\DeckAdvisor`, so they carry over. To back them up, copy `%LOCALAPPDATA%\DeckAdvisor\data\deck-advisor.db` while the app is closed.
+**Updating.** From 0.4.5 on, Deck Advisor checks this page for a newer version when it starts and every 12 hours. When there is one, a notice at the top of the app offers **Update now**: it downloads the new version, checks it against its SHA-256 checksum, installs it and restarts. **Later** hides the notice until the next version. To update by hand (or from an older version), quit Deck Advisor, download the new file from [Releases](../../releases), and run it. Your decks and collection are kept separately from the app, in `%LOCALAPPDATA%\DeckAdvisor` on Windows or `~/.local/share/DeckAdvisor` on Linux, so they carry over. To back them up, copy `data/deck-advisor.db` from that folder while the app is closed.
 
-**Reporting a problem.** Open an [issue](../../issues) saying what you did and what happened. It helps to attach the log file, `%LOCALAPPDATA%\DeckAdvisor\logs\deck-advisor.log`: it records errors and data updates, and nothing about your decks or collection beyond card counts.
+**Reporting a problem.** Open an [issue](../../issues) saying what you did and what happened. It helps to attach the log file, `%LOCALAPPDATA%\DeckAdvisor\logs\deck-advisor.log` on Windows or `~/.local/share/DeckAdvisor/logs/deck-advisor.log` on Linux: it records errors and data updates, and nothing about your decks or collection beyond card counts.
 
 **Only download Deck Advisor from this repository's Releases page.** Copies from anywhere else aren't official and may have been tampered with.
 
@@ -61,6 +77,6 @@ Magic: The Gathering, its card names, card images, mana symbols and other relate
 
 ## License
 
-Deck Advisor is proprietary software, free for personal, non-commercial use under the terms in [LICENSE](LICENSE). By downloading, installing or using it, you agree to those terms. In short: use it, enjoy it, share the link to this page; don't resell it, redistribute the exe, or try to take it apart.
+Deck Advisor is proprietary software, free for personal, non-commercial use under the terms in [LICENSE](LICENSE). By downloading, installing or using it, you agree to those terms. In short: use it, enjoy it, share the link to this page; don't resell it, redistribute the app, or try to take it apart.
 
 Copyright © 2026 Brian Squires. All rights reserved.
